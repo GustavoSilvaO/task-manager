@@ -1,0 +1,9 @@
+@startuml
+actor "Usuário" as User
+rectangle "Task Manager" {
+  User --> (Criar Tarefa)
+  User --> (Listar Tarefas)
+  User --> (Atualizar Tarefa)
+  User --> (Remover Tarefa)
+}
+@enduml

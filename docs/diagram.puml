@@ -1,0 +1,23 @@
+@startuml
+class Task {
+  - id: int
+  - title: str
+  - description: str
+  - completed: bool
+  - due_date: Optional[str]
+  - created_at: str
+  + __init__()
+}
+
+class InMemoryTaskRepository {
+  - _tasks: dict
+  - _next_id: int
+  + create(title, description, due_date) : Task
+  + list() : list
+  + get(id) : Task
+  + update(id, **kwargs) : Task
+  + delete(id) : bool
+}
+
+InMemoryTaskRepository "1" -- "*" Task
+@enduml
